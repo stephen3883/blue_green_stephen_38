@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Green–Blue Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-ocean:   #07253A;
+    --navy:         #0D3B5E;
+    --teal:         #007C7C;
+    --teal-mid:     #009B8D;
+    --turquoise:    #3DCFC0;
+    --aquamarine:   #6FE8C4;
+    --seafoam:      #A8EDD8;
+    --pale-mint:    #DFF6EE;
+    --forest:       #1A5C3A;
+    --kelly:        #2E8B57;
+    --sage:         #7DC99B;
+    --lime-teal:    #5CB8A0;
+    --white:        #F5FEFA;
+    --ink:          #07253A;
+    --mid-text:     #2D5A6B;
+    --light-text:   #5A8F9E;
+    --rule:         rgba(0,124,124,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── SPECTRUM BAR ── */
+  .spectrum-bar {
+    height: 7px;
+    width: 100%;
+    background: linear-gradient(to right,
+      #1A5C3A, #2E8B57, #3CB371, #66CDAA,
+      #7DC99B, #7FFFD4, #40E0D0, #20B2AA,
+      #008B8B, #007C7C, #006994, #0077B6,
+      #0D3B5E, #023E8A
+    );
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  nav {
+    position: fixed;
+    top: 7px;
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 7px);
+    background: var(--deep-ocean);
+    color: var(--seafoam);
+    overflow-y: auto;
+    padding: 2rem 0 3rem;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-brand {
+    padding: 0 1.6rem 1.6rem;
+    border-bottom: 1px solid rgba(127,255,212,0.12);
+    margin-bottom: 1.2rem;
+  }
+
+  .nav-brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--aquamarine);
+    line-height: 1.3;
+    letter-spacing: .01em;
+  }
+
+  .nav-brand p {
+    font-size: 0.68rem;
+    color: var(--light-text);
+    margin-top: .3rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: .55rem 1.6rem;
+    font-size: .78rem;
+    color: var(--seafoam);
+    text-decoration: none;
+    line-height: 1.35;
+    transition: background .15s, color .15s;
+  }
+
+  nav a:hover, nav a.active {
+    background: rgba(64,224,208,0.09);
+    color: var(--turquoise);
+  }
+
+  nav a .nav-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: .05rem;
+  }
+
+  .nav-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: .3rem;
+  }
+
+  /* ── MAIN ── */
+  main {
+    margin-left: 240px;
+    padding-top: 7px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--deep-ocean) 0%, #0A4A5A 50%, #005C5C 100%);
+    padding: 5rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(64,224,208,.18) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 30%; bottom: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(127,255,212,.09) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .15em;
+    color: var(--turquoise);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--aquamarine);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--seafoam);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-top: 1.4rem;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-swatches {
+    display: flex;
+    gap: 0;
+    margin-top: 2.6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-swatches span {
+    height: 40px;
+    flex: 1;
+    max-width: 48px;
+    border-radius: 0;
+    transition: flex .3s;
+    cursor: default;
+    position: relative;
+  }
+
+  .hero-swatches span:first-child { border-radius: 8px 0 0 8px; }
+  .hero-swatches span:last-child { border-radius: 0 8px 8px 0; }
+  .hero-swatches span:hover { flex: 3; }
+
+  .hero-swatches span::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .6rem;
+    color: var(--light-text);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .2s;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero-swatches span:hover::after { opacity: 1; }
+
+  /* ── SECTIONS ── */
+  section {
+    scroll-margin-top: 40px;
+  }
+
+  .section-header {
+    padding: 3.5rem 4rem 2.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    right: -40px; bottom: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .section-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .78rem;
+    opacity: .65;
+    letter-spacing: .08em;
+  }
+
+  .section-tag {
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .2rem .7rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    font-weight: 500;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header p.lead {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 580px;
+    margin-top: .9rem;
+    font-weight: 300;
+    opacity: .9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-body {
+    padding: 3rem 4rem 4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-body p {
+    font-size: .95rem;
+    line-height: 1.82;
+    color: var(--mid-text);
+    max-width: 680px;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* ── SWATCH GRID ── */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .swatch-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(7,37,58,.1);
+  }
+
+  .swatch-color {
+    height: 90px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: .5rem .7rem;
+  }
+
+  .swatch-hex {
+    font-family: 'DM Mono', monospace;
+    font-size: .62rem;
+    background: rgba(0,0,0,0.25);
+    color: #fff;
+    padding: .15rem .4rem;
+    border-radius: 4px;
+  }
+
+  .swatch-info {
+    background: var(--white);
+    padding: .6rem .7rem .7rem;
+    border: 1px solid var(--rule);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .swatch-name {
+    font-weight: 600;
+    font-size: .78rem;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .swatch-desc {
+    font-size: .68rem;
+    color: var(--light-text);
+    margin-top: .2rem;
+    line-height: 1.4;
+  }
+
+  /* ── COMBO PALETTE ── */
+  .combo-strip {
+    display: flex;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.4rem 0;
+    box-shadow: 0 2px 14px rgba(7,37,58,.12);
+  }
+
+  .combo-strip div {
+    flex: 1;
+    position: relative;
+  }
+
+  .combo-strip div span {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: .58rem;
+    white-space: nowrap;
+    background: rgba(0,0,0,.22);
+    color: #fff;
+    padding: .1rem .35rem;
+    border-radius: 3px;
+  }
+
+  .combo-label {
+    font-size: .78rem;
+    color: var(--mid-text);
+    margin-bottom: .4rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.6rem 0;
+    font-size: .83rem;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: .6rem .9rem;
+    background: var(--pale-mint);
+    color: var(--teal);
+    font-weight: 600;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--seafoam);
+  }
+
+  .data-table td {
+    padding: .6rem .9rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--mid-text);
+    vertical-align: top;
+  }
+
+  .data-table tr:hover td { background: rgba(127,255,212,.05); }
+
+  /* ── FIGURE CAPTION ── */
+  .figure-wrap {
+    margin: 2rem 0;
+  }
+
+  figcaption {
+    font-size: .73rem;
+    color: var(--light-text);
+    margin-top: .6rem;
+    font-style: italic;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 4px solid var(--turquoise);
+    margin: 2rem 0;
+    padding: .8rem 1.4rem;
+    background: rgba(64,224,208,.06);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem !important;
+    font-style: italic;
+    color: var(--teal) !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+  }
+
+  /* ── WAVELENGTH VIZ ── */
+  .wavelength-bar {
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(to right,
+      #9400D3 0%, #4B0082 6%, #0000FF 16%,
+      #007C7C 26%, #008000 36%, #ADFF2F 50%,
+      #FFFF00 62%, #FF7F00 75%, #FF0000 100%
+    );
+    margin: 1.2rem 0;
+    position: relative;
+  }
+
+  .wavelength-marker {
+    position: absolute;
+    top: 0; height: 100%;
+    width: 3px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 2px;
+  }
+
+  .wavelength-marker::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: .6rem;
+    color: var(--mid-text);
+    white-space: nowrap;
+  }
+
+  /* ── CULTURE CARDS ── */
+  .culture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0;
+  }
+
+  .culture-card {
+    border-radius: 10px;
+    padding: 1.3rem;
+    border: 1px solid var(--rule);
+    background: #fff;
+  }
+
+  .culture-card-flag {
+    font-size: 1.6rem;
+    margin-bottom: .5rem;
+  }
+
+  .culture-card h4 {
+    font-size: .83rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: .35rem;
+  }
+
+  .culture-card p {
+    font-size: .75rem !important;
+    color: var(--mid-text);
+    line-height: 1.5 !important;
+    margin: 0 !important;
+  }
+
+  /* ── ECOLOGY DIAGRAM ── */
+  .eco-list {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    margin: 1.6rem 0;
+  }
+
+  .eco-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    font-size: .83rem;
+  }
+
+  .eco-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .eco-name {
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 120px;
+  }
+
+  .eco-desc { color: var(--mid-text); line-height: 1.4; }
+
+  /* ── MIXOLOGY WHEEL ── */
+  .mix-row {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: .9rem;
+    font-size: .84rem;
+  }
+
+  .mix-swatch {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 6px rgba(0,0,0,.1);
+  }
+
+  .mix-formula {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    color: var(--light-text);
+  }
+
+  .mix-name {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep-ocean);
+    color: var(--seafoam);
+    padding: 3rem 4rem;
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+
+  footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--aquamarine);
+    margin-bottom: .7rem;
+  }
+
+  footer p { color: var(--light-text); max-width: 560px; }
+
+  /* ── SCROLL PROGRESS ── */
+  .progress-bar {
+    position: fixed;
+    top: 7px;
+    left: 0;
+    height: 3px;
+    background: var(--aquamarine);
+    z-index: 1001;
+    width: 0%;
+    transition: width .1s linear;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 840px) {
+    nav { width: 200px; }
+    main { margin-left: 200px; }
+    .section-header, .section-body { padding-left: 2rem; padding-right: 2rem; }
+    .hero { padding: 3rem 2rem 3rem; }
+    footer { padding: 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { transform: translateX(-200px); transition: transform .25s; }
+    nav.open { transform: translateX(0); }
+    main { margin-left: 0; }
+    .hamburger { display: flex; }
+  }
+
+  .hamburger {
+    display: none;
+    position: fixed;
+    top: 16px; left: 12px;
+    z-index: 1100;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px;
+    background: var(--deep-ocean);
+    border-radius: 6px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 20px; height: 2px;
+    background: var(--aquamarine);
+    border-radius: 2px;
+  }
+
+  /* ── TINT-SHADE LADDER ── */
+  .ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.6rem 0;
+    max-width: 460px;
+    box-shadow: 0 2px 14px rgba(7,37,58,.12);
+  }
+
+  .ladder-step {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 1.2rem;
+  }
+
+  .ladder-step span {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    background: rgba(0,0,0,.18);
+    color: #fff;
+    padding: .15rem .45rem;
+    border-radius: 4px;
+    margin-right: .6rem;
+  }
+
+  .ladder-step em {
+    font-style: normal;
+    font-size: .78rem;
+    color: rgba(255,255,255,.85);
+  }
+
+  /* ── ACCESSIBILITY BLOCK ── */
+  .contrast-pair {
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    margin-bottom: 1rem;
+    max-width: 440px;
+  }
+
+  .contrast-bg {
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .contrast-info {
+    padding: .8rem 1rem;
+    background: #fff;
+    flex: 1;
+  }
+
+  .contrast-info strong {
+    font-size: .82rem;
+    color: var(--ink);
+    display: block;
+  }
+
+  .contrast-info small {
+    font-size: .7rem;
+    color: var(--light-text);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: .62rem;
+    padding: .15rem .45rem;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: .4rem;
+    vertical-align: middle;
+  }
+
+  .badge-pass { background: #d1fae5; color: #065f46; }
+  .badge-fail { background: #fee2e2; color: #991b1b; }
+
+  /* colored section headers */
+  .bg-forest    { background: #1A5C3A; color: #DFF6EE; }
+  .bg-teal      { background: #007C7C; color: #DFF6EE; }
+  .bg-aqua      { background: #20A89A; color: #DFF6EE; }
+  .bg-turquoise { background: #3DB8A8; color: #07253A; }
+  .bg-navy      { background: #0D3B5E; color: #A8EDD8; }
+  .bg-ocean     { background: #006994; color: #A8EDD8; }
+  .bg-seafoam   { background: #5BC4A5; color: #07253A; }
+  .bg-cobalt    { background: #004E89; color: #A8EDD8; }
+  .bg-jade      { background: #00A878; color: #DFF6EE; }
+  .bg-cerulean  { background: #0098B8; color: #DFF6EE; }
+  .bg-emerald   { background: #2E8B57; color: #DFF6EE; }
+  .bg-cyan      { background: #00868A; color: #DFF6EE; }
+</style>
+</head>
+<body>
+
+<div class="spectrum-bar"></div>
+<div class="progress-bar" id="progress"></div>
+
+<div class="hamburger" onclick="document.querySelector('nav').classList.toggle('open')">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- ── SIDEBAR ── -->
+<nav id="sidebar">
+  <div class="nav-brand">
+    <h2>The Green–Blue Handbook</h2>
+    <p>A chromatic encyclopædia</p>
+  </div>
+
+  <a href="#intro">
+    <span class="nav-num">00</span>
+    <span class="nav-swatch" style="background:#3DCFC0"></span>
+    Introduction
+  </a>
+  <a href="#physics">
+    <span class="nav-num">01</span>
+    <span class="nav-swatch" style="background:#0077B6"></span>
+    Physics of Light
+  </a>
+  <a href="#pigments">
+    <span class="nav-num">02</span>
+    <span class="nav-swatch" style="background:#1A5C3A"></span>
+    Pigments & Dyes
+  </a>
+  <a href="#combinations">
+    <span class="nav-num">03</span>
+    <span class="nav-swatch" style="background:#40E0D0"></span>
+    Teal, Turquoise & More
+  </a>
+  <a href="#tints-shades">
+    <span class="nav-num">04</span>
+    <span class="nav-swatch" style="background:#A8EDD8"></span>
+    Tints & Shades
+  </a>
+  <a href="#psychology">
+    <span class="nav-num">05</span>
+    <span class="nav-swatch" style="background:#2E8B57"></span>
+    Psychology
+  </a>
+  <a href="#culture">
+    <span class="nav-num">06</span>
+    <span class="nav-swatch" style="background:#007C7C"></span>
+    Culture & Symbolism
+  </a>
+  <a href="#ecology">
+    <span class="nav-num">07</span>
+    <span class="nav-swatch" style="background:#66CDAA"></span>
+    Ecology & Nature
+  </a>
+  <a href="#art">
+    <span class="nav-num">08</span>
+    <span class="nav-swatch" style="background:#20B2AA"></span>
+    Art & Design History
+  </a>
+  <a href="#digital">
+    <span class="nav-num">09</span>
+    <span class="nav-swatch" style="background:#0D3B5E"></span>
+    Digital & Screen Color
+  </a>
+  <a href="#medicine">
+    <span class="nav-num">10</span>
+    <span class="nav-swatch" style="background:#006994"></span>
+    Medicine & Biology
+  </a>
+  <a href="#fashion">
+    <span class="nav-num">11</span>
+    <span class="nav-swatch" style="background:#5CB8A0"></span>
+    Fashion & Interior Design
+  </a>
+  <a href="#accessibility">
+    <span class="nav-num">12</span>
+    <span class="nav-swatch" style="background:#00868A"></span>
+    Accessibility
+  </a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero" id="intro">
+    <p class="hero-eyebrow">A Chromatic Encyclopædia · 12 Perspectives</p>
+    <h1>The World of <em>Green</em> &amp; <em>Blue</em></h1>
+    <p class="hero-sub">From quantum wavelengths to cultural mythology, from the forest floor to the deep ocean — an illustrated guide to the most expansive family of colors on Earth.</p>
+    <div class="hero-swatches">
+      <span style="background:#1A5C3A" data-name="Forest"></span>
+      <span style="background:#2E8B57" data-name="Sea Green"></span>
+      <span style="background:#3CB371" data-name="Medium Sea Green"></span>
+      <span style="background:#66CDAA" data-name="Med. Aquamarine"></span>
+      <span style="background:#7DC99B" data-name="Sage"></span>
+      <span style="background:#7FFFD4" data-name="Aquamarine"></span>
+      <span style="background:#40E0D0" data-name="Turquoise"></span>
+      <span style="background:#20B2AA" data-name="Light Sea Green"></span>
+      <span style="background:#008B8B" data-name="Dark Cyan"></span>
+      <span style="background:#007C7C" data-name="Teal"></span>
+      <span style="background:#006994" data-name="Cerulean"></span>
+      <span style="background:#0077B6" data-name="Blue"></span>
+      <span style="background:#0D3B5E" data-name="Navy"></span>
+      <span style="background:#023E8A" data-name="Deep Blue"></span>
+    </div>
+  </div>
+
+  <!-- 01 PHYSICS -->
+  <section id="physics">
+    <div class="section-header bg-navy">
+      <div class="section-meta">
+        <span class="section-num">01</span>
+        <span class="section-tag">Physics of Light</span>
+      </div>
+      <h2>Electromagnetic Waves & Visible Spectrum</h2>
+      <p class="lead">Green and blue occupy a precise slice of the electromagnetic spectrum — and their physics explains everything from why the sky is blue to how plants harvest energy.</p>
+    </div>
+    <div class="section-body">
+      <p>Visible light spans wavelengths from roughly 380 nm (violet) to 740 nm (deep red). Green occupies the middle band — approximately <strong>495–570 nm</strong> — the region to which human eyes are most sensitive during daylight. Blue runs from <strong>450–495 nm</strong>, closer to the high-energy, shorter-wavelength end of the spectrum.</p>
+
+      <div class="wavelength-bar">
+        <div class="wavelength-marker" style="left:28%" data-label="450 nm blue"></div>
+        <div class="wavelength-marker" style="left:42%" data-label="495 nm blue–green"></div>
+        <div class="wavelength-marker" style="left:55%" data-label="530 nm green"></div>
+        <div class="wavelength-marker" style="left:66%" data-label="570 nm yellow-green"></div>
+      </div>
+      <figcaption>The visible spectrum. Blue and green occupy the 450–570 nm region.</figcaption>
+
+      <p>When light enters the eye, three types of cone cells respond: S-cones (short/blue), M-cones (medium/green), and L-cones (long/red). Teal and turquoise colors excite both S and M cones simultaneously — this overlapping activation creates the sensation of cyan-family hues.</p>
+
+      <div class="pull-quote"><p>"Blue light scatters more than red in Earth's atmosphere via Rayleigh scattering — which is why the daytime sky appears blue, and why the ocean reflects it."</p></div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Color</th><th>Wavelength (nm)</th><th>Frequency (THz)</th><th>Energy (eV)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Deep Blue</td><td>440–455</td><td>659–681</td><td>2.73–2.82</td></tr>
+          <tr><td>Blue</td><td>455–490</td><td>612–659</td><td>2.53–2.73</td></tr>
+          <tr><td>Cyan / Teal</td><td>490–500</td><td>600–612</td><td>2.48–2.53</td></tr>
+          <tr><td>Green-Cyan</td><td>500–520</td><td>577–600</td><td>2.38–2.48</td></tr>
+          <tr><td>Green</td><td>520–560</td><td>535–577</td><td>2.21–2.38</td></tr>
+          <tr><td>Yellow-Green</td><td>560–570</td><td>526–535</td><td>2.17–2.21</td></tr>
+        </tbody>
+      </table>
+
+      <p>The phenomenon of iridescence — seen in butterfly wings and peacock feathers — arises not from pigment but from nanostructures that interfere with light. Thin layers spaced at precise intervals create constructive interference at specific wavelengths, producing brilliant blues and greens that shift with viewing angle.</p>
+    </div>
+  </section>
+
+  <!-- 02 PIGMENTS -->
+  <section id="pigments">
+    <div class="section-header bg-forest">
+      <div class="section-meta">
+        <span class="section-num">02</span>
+        <span class="section-tag">Pigments & Dyes</span>
+      </div>
+      <h2>Mineral, Organic & Synthetic Sources</h2>
+      <p class="lead">From lapis lazuli quarried in Afghanistan to the accidental discovery of Prussian Blue — the history of green and blue pigments is one of alchemy, trade, and chemistry.</p>
+    </div>
+    <div class="section-body">
+      <p>Before the industrial era, blue pigments were among the most costly materials on Earth. Ultramarine, ground from lapis lazuli, was literally worth more than gold and was reserved for painting the Virgin Mary's robe. Green was similarly difficult — verdigris (copper acetate) corroded adjacent pigments, and malachite faded in oil.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#003153"><span class="swatch-hex">#003153</span></div>
+          <div class="swatch-info"><div class="swatch-name">Prussian Blue</div><div class="swatch-desc">Discovered 1704. First modern synthetic pigment.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#1F4788"><span class="swatch-hex">#1F4788</span></div>
+          <div class="swatch-info"><div class="swatch-name">Ultramarine</div><div class="swatch-desc">Ground lapis lazuli. Pre-1826 was extraordinarily rare.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#1B4D3E"><span class="swatch-hex">#1B4D3E</span></div>
+          <div class="swatch-info"><div class="swatch-name">Viridian</div><div class="swatch-desc">Chromium oxide green. Stable, lightfast, widely used since 1838.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#009150"><span class="swatch-hex">#009150</span></div>
+          <div class="swatch-info"><div class="swatch-name">Emerald Green</div><div class="swatch-desc">Copper acetoarsenite. Brilliant but highly toxic; discontinued.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#4B5320"><span class="swatch-hex">#4B5320</span></div>
+          <div class="swatch-info"><div class="swatch-name">Malachite</div><div class="swatch-desc">Copper carbonate. Used since antiquity in Egypt.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#00786A"><span class="swatch-hex">#00786A</span></div>
+          <div class="swatch-info"><div class="swatch-name">Phthalo Green</div><div class="swatch-desc">Phthalocyanine. Modern synthetic; extremely tinting strength.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#153E7E"><span class="swatch-hex">#153E7E</span></div>
+          <div class="swatch-info"><div class="swatch-name">Phthalo Blue</div><div class="swatch-desc">1935 synthetic. The workhorse of modern printing (cyan).</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#5F9F8F"><span class="swatch-hex">#5F9F8F</span></div>
+          <div class="swatch-info"><div class="swatch-name">Verdigris</div><div class="swatch-desc">Copper acetate. The original blue-green glaze of antiquity.</div></div>
+        </div>
+      </div>
+
+      <p>The 19th century revolutionized color with synthetic dye chemistry. In 1856, William Henry Perkin accidentally synthesized mauveine while attempting to make quinine. Within decades, the BASF laboratories in Germany produced synthetic indigo (1897), collapsing the Indian indigo trade and establishing the template for modern industrial color.</p>
+    </div>
+  </section>
+
+  <!-- 03 COMBINATIONS -->
+  <section id="combinations">
+    <div class="section-header bg-aqua">
+      <div class="section-meta">
+        <span class="section-num">03</span>
+        <span class="section-tag">Color Combinations</span>
+      </div>
+      <h2>Teal, Turquoise, Aquamarine & the Full Family</h2>
+      <p class="lead">Between pure green and pure blue lies one of color's richest territories — a continuum of cyan-family hues with distinct characters, names, and cultural associations.</p>
+    </div>
+    <div class="section-body">
+
+      <p class="combo-label">Teal — equal green and blue, slightly dark</p>
+      <div class="combo-strip">
+        <div style="background:#1A5C3A"><span>Forest</span></div>
+        <div style="background:#007C7C"><span>Teal</span></div>
+        <div style="background:#008080"><span>Web Teal</span></div>
+        <div style="background:#006D6D"><span>Dark Teal</span></div>
+        <div style="background:#0D3B5E"><span>Navy</span></div>
+      </div>
+
+      <p class="combo-label">Turquoise — more green, lighter, warm-to-mid tone</p>
+      <div class="combo-strip">
+        <div style="background:#40E0D0"><span>Turquoise</span></div>
+        <div style="background:#48D1CC"><span>Med. Turquoise</span></div>
+        <div style="background:#00CED1"><span>Dark Turq.</span></div>
+        <div style="background:#5F9EA0"><span>Cadet Blue</span></div>
+        <div style="background:#2E8B57"><span>Sea Green</span></div>
+      </div>
+
+      <p class="combo-label">Aquamarine — cooler, paler, high luminosity</p>
+      <div class="combo-strip">
+        <div style="background:#7FFFD4"><span>Aquamarine</span></div>
+        <div style="background:#66CDAA"><span>Med. Aqua</span></div>
+        <div style="background:#5CB8A0"><span>Lime Teal</span></div>
+        <div style="background:#3CB371"><span>Med. Sea Green</span></div>
+        <div style="background:#00FA9A"><span>Med. Spring</span></div>
+      </div>
+
+      <p class="combo-label">Cyan family — near-equal blue and green, high saturation</p>
+      <div class="combo-strip">
+        <div style="background:#00FFFF"><span>Cyan</span></div>
+        <div style="background:#00CED1"><span>Dark Cyan</span></div>
+        <div style="background:#20B2AA"><span>Lt. Sea Green</span></div>
+        <div style="background:#008B8B"><span>Dark Cyan</span></div>
+        <div style="background:#006B6B"><span>Deep Cyan</span></div>
+      </div>
+
+      <table class="data-table" style="margin-top:2rem">
+        <thead>
+          <tr><th>Name</th><th>Hex</th><th>Green %</th><th>Blue %</th><th>Character</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Teal</td><td style="font-family:monospace">#008080</td><td>50%</td><td>50%</td><td>Balanced, professional, calm</td></tr>
+          <tr><td>Turquoise</td><td style="font-family:monospace">#40E0D0</td><td>55%</td><td>45%</td><td>Warm, vibrant, tropical</td></tr>
+          <tr><td>Aquamarine</td><td style="font-family:monospace">#7FFFD4</td><td>58%</td><td>42%</td><td>Pale, luminous, fresh</td></tr>
+          <tr><td>Cyan</td><td style="font-family:monospace">#00FFFF</td><td>50%</td><td>50%</td><td>Pure, electric, digital</td></tr>
+          <tr><td>Seafoam</td><td style="font-family:monospace">#93E9BE</td><td>60%</td><td>40%</td><td>Soft, coastal, airy</td></tr>
+          <tr><td>Mint</td><td style="font-family:monospace">#98FF98</td><td>65%</td><td>35%</td><td>Cheerful, sweet, light</td></tr>
+          <tr><td>Cerulean</td><td style="font-family:monospace">#007BA7</td><td>30%</td><td>70%</td><td>Sky, open, clear</td></tr>
+          <tr><td>Jade</td><td style="font-family:monospace">#00A878</td><td>55%</td><td>45%</td><td>Rich, earthy, precious</td></tr>
+          <tr><td>Viridian</td><td style="font-family:monospace">#40826D</td><td>60%</td><td>40%</td><td>Deep, neutral, natural</td></tr>
+          <tr><td>Malachite</td><td style="font-family:monospace">#0BDA51</td><td>72%</td><td>28%</td><td>Bold, mineral, vivid</td></tr>
+          <tr><td>Patina</td><td style="font-family:monospace">#439F80</td><td>56%</td><td>44%</td><td>Antique, oxidised, stoic</td></tr>
+          <tr><td>Persian Green</td><td style="font-family:monospace">#00A693</td><td>52%</td><td>48%</td><td>Historic, exotic, warm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 TINTS & SHADES -->
+  <section id="tints-shades">
+    <div class="section-header bg-seafoam" style="color:#07253A">
+      <div class="section-meta">
+        <span class="section-num">04</span>
+        <span class="section-tag">Tints & Shades</span>
+      </div>
+      <h2>Lightness, Darkness & the Art of Tone</h2>
+      <p class="lead" style="color:#07253A;opacity:.8">A tint adds white; a shade adds black; a tone adds grey. Each transformation creates a completely different emotional register.</p>
+    </div>
+    <div class="section-body">
+      <p>A single hue — say, teal (#008080) — contains a universe of variation. Add white and you approach mint and seafoam; add black and you descend toward the abyssal depths of the ocean floor. Understanding this scale is fundamental to working with color professionally.</p>
+
+      <p style="font-weight:600;color:var(--teal);margin:1.5rem 0 .5rem">Teal — Tints to Shades</p>
+      <div class="ladder">
+        <div class="ladder-step" style="background:#E0F5F5"><span>#E0F5F5</span><em>90% Tint (almost white-teal)</em></div>
+        <div class="ladder-step" style="background:#B3E8E8"><span>#B3E8E8</span><em>75% Tint (pale teal)</em></div>
+        <div class="ladder-step" style="background:#66CCCC"><span>#66CCCC</span><em>50% Tint (light teal)</em></div>
+        <div class="ladder-step" style="background:#33AAAA"><span>#33AAAA</span><em>25% Tint</em></div>
+        <div class="ladder-step" style="background:#008080"><span>#008080</span><em style="font-weight:700">Pure Teal</em></div>
+        <div class="ladder-step" style="background:#006060"><span>#006060</span><em>25% Shade</em></div>
+        <div class="ladder-step" style="background:#004040"><span>#004040</span><em>50% Shade (deep teal)</em></div>
+        <div class="ladder-step" style="background:#002020"><span>#002020</span><em>75% Shade</em></div>
+        <div class="ladder-step" style="background:#001010"><span>#001010</span><em>90% Shade (near black)</em></div>
+      </div>
+
+      <p style="font-weight:600;color:var(--teal);margin:1.5rem 0 .5rem">Turquoise — Tints to Shades</p>
+      <div class="ladder">
+        <div class="ladder-step" style="background:#D0F7F5"><span>#D0F7F5</span><em>Tint 80% — Pale aqua mist</em></div>
+        <div class="ladder-step" style="background:#9EEEE9"><span>#9EEEE9</span><em>Tint 60%</em></div>
+        <div class="ladder-step" style="background:#6DE5DC"><span>#6DE5DC</span><em>Tint 40%</em></div>
+        <div class="ladder-step" style="background:#40E0D0"><span>#40E0D0</span><em style="font-weight:700">Pure Turquoise</em></div>
+        <div class="ladder-step" style="background:#2DA898"><span>#2DA898</span><em>Shade 25%</em></div>
+        <div class="ladder-step" style="background:#1A7060"><span>#1A7060</span><em>Shade 50%</em></div>
+        <div class="ladder-step" style="background:#0D3830"><span>#0D3830</span><em>Shade 75%</em></div>
+      </div>
+
+      <div class="pull-quote"><p>"Tints carry optimism and openness — they make colors approachable. Shades carry weight, authority, and the depth of the sea."</p></div>
+
+      <p>In HSL color space, adjusting lightness while keeping hue and saturation fixed creates a pure tone ladder. In practice, real tints and shades are perceptually non-linear — our eyes are much more sensitive to changes in the midtone range than at the extremes, which is why designers often use logarithmic or perceptual lightness scales like OKLCH rather than simple linear HSL.</p>
+    </div>
+  </section>
+
+  <!-- 05 PSYCHOLOGY -->
+  <section id="psychology">
+    <div class="section-header bg-emerald">
+      <div class="section-meta">
+        <span class="section-num">05</span>
+        <span class="section-tag">Psychology</span>
+      </div>
+      <h2>How Green & Blue Affect the Mind</h2>
+      <p class="lead">Color psychology is part neuroscience, part cultural conditioning — and green and blue together occupy a special place in the human psyche.</p>
+    </div>
+    <div class="section-body">
+      <p>Decades of environmental psychology research confirm that exposure to green and blue reliably reduces cortisol (the stress hormone), lowers heart rate, and improves performance on creative tasks. The effect is strongest for natural greens and cerulean blues — the colors of vegetation and open sky.</p>
+
+      <table class="data-table">
+        <thead><tr><th>Color</th><th>Primary Associations</th><th>Physiological Effect</th><th>Best Used For</th></tr></thead>
+        <tbody>
+          <tr><td>Deep Blue</td><td>Trust, stability, logic</td><td>Slows breathing rate</td><td>Finance, tech, law</td></tr>
+          <tr><td>Teal</td><td>Balance, clarity, sophistication</td><td>Calming without sedation</td><td>Healthcare, spas, luxury brands</td></tr>
+          <tr><td>Turquoise</td><td>Communication, openness</td><td>Stimulates empathy</td><td>Social, wellness, retail</td></tr>
+          <tr><td>Aquamarine</td><td>Freshness, youthfulness</td><td>Elevates mood mildly</td><td>Beauty, summer brands</td></tr>
+          <tr><td>Seafoam / Mint</td><td>Cleanliness, gentleness</td><td>Reduces anxiety</td><td>Healthcare, nurseries, skincare</td></tr>
+          <tr><td>Forest Green</td><td>Nature, endurance, growth</td><td>Reduces mental fatigue</td><td>Environmental, outdoor brands</td></tr>
+          <tr><td>Emerald</td><td>Prosperity, renewal</td><td>Invigorating attention</td><td>Premium, jewellery, finance</td></tr>
+        </tbody>
+      </table>
+
+      <p>Biophilia — the innate human attraction to natural environments — is part of why blue-green combinations feel so universally appealing. Our ancestors evolved in environments where blue sky and green vegetation signaled safety, water availability, and shelter. The cyan-family hues (teal, turquoise) sit precisely at the intersection of these two primordial signals.</p>
+
+      <p>Research by the University of Essex (2010) found that exercising in green environments reduced self-reported anxiety more significantly than equivalent exercise indoors or in urban settings. A 2014 study published in <em>Environment and Behavior</em> found that brief exposure to blue spaces (coastlines, rivers) significantly increased self-reported well-being scores.</p>
+    </div>
+  </section>
+
+  <!-- 06 CULTURE -->
+  <section id="culture">
+    <div class="section-header bg-teal">
+      <div class="section-meta">
+        <span class="section-num">06</span>
+        <span class="section-tag">Culture & Symbolism</span>
+      </div>
+      <h2>Meaning Across Civilisations</h2>
+      <p class="lead">No two cultures see green and blue the same way — some languages don't even treat them as separate categories.</p>
+    </div>
+    <div class="section-body">
+      <p>One of the most striking facts in color anthropology is that the category boundary between "green" and "blue" is culturally constructed, not universal. Several languages — including Japanese (before modernisation), Vietnamese, and various African languages — used a single word for both hues. The Japanese word <em>ao</em> (青) historically covered both green and blue, which is why Japanese traffic lights are officially called 青 (blue) despite appearing green.</p>
+
+      <div class="culture-grid">
+        <div class="culture-card">
+          <div class="culture-card-flag">🇨🇳</div>
+          <h4>China — 青 (Qīng)</h4>
+          <p>A single classical term encompasses blue, green, and black. Imperial robes used celadon green; jade (绿 lǜ) is the stone of heaven and immortality.</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🇪🇬</div>
+          <h4>Ancient Egypt</h4>
+          <p>Blue (irtyu) was divine — the color of the sky god Amun and the Nile's inundation. Egyptian Blue was the world's first synthetic pigment (~2600 BCE).</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🇮🇸</div>
+          <h4>Old Norse / Iceland</h4>
+          <p>The word <em>blár</em> covered both blue and dark colours. Green (grœnn) symbolised the living world; it appears in "Greenland," named to attract settlers.</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🇮🇷</div>
+          <h4>Persia / Islam</h4>
+          <p>Turquoise (feruz, "victorious") was the sacred color of Persian royalty. The azure tilework of Islamic architecture represents paradise and the infinite sky.</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🌿</div>
+          <h4>Celtic Europe</h4>
+          <p>Green (<em>glas</em> in Welsh) signified the Otherworld, fairy magic, and danger. The Green Man was a symbol of death and rebirth in vegetation cycles.</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🇯🇵</div>
+          <h4>Japan</h4>
+          <p>Midori (緑) for green was added to common usage only in the 20th century. Green is the color of eternal life; teal (青緑) is used in traditional lacquerware.</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🌍</div>
+          <h4>Sub-Saharan Africa</h4>
+          <p>Many traditional color systems prioritize warm, cool, and dark rather than specific hues. In Kente cloth, green means growth; blue signifies peace and harmony.</p>
+        </div>
+        <div class="culture-card">
+          <div class="culture-card-flag">🇲🇽</div>
+          <h4>Mesoamerica</h4>
+          <p>Jade and turquoise were worth more than gold to the Aztec and Maya. The Aztec word <em>chalchiuitl</em> referred to a sacred blue-green that symbolised water and maize.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ECOLOGY -->
+  <section id="ecology">
+    <div class="section-header bg-jade">
+      <div class="section-meta">
+        <span class="section-num">07</span>
+        <span class="section-tag">Ecology & Nature</span>
+      </div>
+      <h2>Blue and Green in the Living World</h2>
+      <p class="lead">Nature is saturated with blue-green pigments — but for reasons far more complex than mere decoration. Color in biology is function.</p>
+    </div>
+    <div class="section-body">
+      <p>Chlorophyll — the molecule responsible for plant life — absorbs red and blue light, and reflects green. The world appears green because plants are powered by the wavelengths they do <em>not</em> use. Meanwhile, the ocean appears blue because water preferentially absorbs longer (red, yellow) wavelengths and scatters short (blue) ones — a phenomenon called selective absorption.</p>
+
+      <div class="eco-list">
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#2E8B57"></div>
+          <span class="eco-name">Chlorophyll a</span>
+          <span class="eco-desc">Primary photosynthetic pigment. Absorbs red (680 nm) and blue (430 nm); reflects green (~550 nm). Found in all photosynthetic organisms.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#66CDAA"></div>
+          <span class="eco-name">Chlorophyll b</span>
+          <span class="eco-desc">Accessory pigment in higher plants. Broadens light absorption into the 450–640 nm range. Gives plants their yellow-green tones.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#008B8B"></div>
+          <span class="eco-name">Phycocyanin</span>
+          <span class="eco-desc">Blue pigment in cyanobacteria and spirulina. Absorbs orange (620 nm), reflects blue-green. Responsible for "blue-green algae" color.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#0D3B5E"></div>
+          <span class="eco-name">Peacock Nanostructure</span>
+          <span class="eco-desc">Structural color — no pigment. 2D photonic crystals in feather barbules create iridescent blues and greens via thin-film interference.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#40E0D0"></div>
+          <span class="eco-name">Morpho Butterfly</span>
+          <span class="eco-desc">Brilliant electric blue from layered chitin nanostructures (100 nm). Color shifts from blue to green depending on viewing angle. No pigment whatsoever.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#7FFFD4"></div>
+          <span class="eco-name">Mantis Shrimp</span>
+          <span class="eco-desc">16 types of photoreceptors (humans have 3). Can perceive ultraviolet and color ranges beyond human comprehension. Communicate via UV-reflective patches.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#006994"></div>
+          <span class="eco-name">Coral Reefs</span>
+          <span class="eco-desc">Derive brilliant turquoise and blue-green from symbiotic zooxanthellae algae. Bleaching events (thermal stress) expel these algae, turning corals ghostly white.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ART -->
+  <section id="art">
+    <div class="section-header bg-cerulean">
+      <div class="section-meta">
+        <span class="section-num">08</span>
+        <span class="section-tag">Art & Design History</span>
+      </div>
+      <h2>From Cave Paintings to Yves Klein Blue</h2>
+      <p class="lead">The story of blue and green in art is inseparable from the story of technical innovation — every new pigment rewrote what was possible.</p>
+    </div>
+    <div class="section-body">
+      <p>Egyptian Blue — a synthetic calcium copper silicate — was produced as early as 2600 BCE and exported throughout the Mediterranean. It fell out of production around 800 CE and was not rediscovered until 2009 by scientists studying the pigment's unusual infrared fluorescence.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#1B3C8B"><span class="swatch-hex">#1B3C8B</span></div>
+          <div class="swatch-info"><div class="swatch-name">Klein Blue (IKB)</div><div class="swatch-desc">Yves Klein, 1960. Ultramarine in Rhodopas medium. Patented.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#1F3A68"><span class="swatch-hex">#1F3A68</span></div>
+          <div class="swatch-info"><div class="swatch-name">Vermeer Blue</div><div class="swatch-desc">Ultramarine dominant in 17th-century Dutch interiors. Costly investment.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#1E6B4A"><span class="swatch-hex">#1E6B4A</span></div>
+          <div class="swatch-info"><div class="swatch-name">Matisse Green</div><div class="swatch-desc">Bold, unmodelled greens in Fauvism (1905). Color freed from observation.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#2F6B8A"><span class="swatch-hex">#2F6B8A</span></div>
+          <div class="swatch-info"><div class="swatch-name">Hokusai Blue</div><div class="swatch-desc">Prussian Blue in "The Great Wave" (c.1831). A revelation in Edo-period Japan.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#3D7A5E"><span class="swatch-hex">#3D7A5E</span></div>
+          <div class="swatch-info"><div class="swatch-name">Celadon Glaze</div><div class="swatch-desc">Song Dynasty porcelain (960–1279). Jade-like grey-green achieved with iron oxide.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#4E8098"><span class="swatch-hex">#4E8098</span></div>
+          <div class="swatch-info"><div class="swatch-name">Tiffany Blue</div><div class="swatch-desc">Robin egg blue. Charles Lewis Tiffany, 1837. Trademarked since 1998.</div></div>
+        </div>
+      </div>
+
+      <p>In the 20th century, the Bauhaus school — particularly Paul Klee and Wassily Kandinsky — developed systematic theories of color interaction. Kandinsky associated blue with the spiritual, the infinite, and withdrawal from the material. For him, deep blue was the most "heavenly" color, and he argued it had the power to draw humans toward the eternal.</p>
+
+      <div class="pull-quote"><p>"Blue is the typical heavenly color. The ultimate feeling it creates is one of rest." — Wassily Kandinsky, Concerning the Spiritual in Art (1911)</p></div>
+
+      <p>Contemporary designers working in the blue-green spectrum include Zaha Hadid (who frequently used teal and aquamarine in her architectural renders), Wes Anderson (whose films often use mint and seafoam as period-perfect retro palettes), and graphic designers like Paula Scher whose Tiffany rebranding work brought aquamarine into global recognition as luxury signifier.</p>
+    </div>
+  </section>
+
+  <!-- 09 DIGITAL -->
+  <section id="digital">
+    <div class="section-header bg-cobalt">
+      <div class="section-meta">
+        <span class="section-num">09</span>
+        <span class="section-tag">Digital & Screen Color</span>
+      </div>
+      <h2>RGB, Hex Codes & Screen Rendering</h2>
+      <p class="lead">On screens, green and blue are two of the three primaries. Understanding how digital color works reveals why teal is so tricky — and so beautiful.</p>
+    </div>
+    <div class="section-body">
+      <p>In the additive RGB color model used by screens, <strong>cyan</strong> is produced by mixing maximum green (255) and maximum blue (255) with no red: R0 G255 B255. Teal is the "dim" version — roughly R0 G128 B128. The CMY subtractive model used in printing treats cyan as a primary, making blue-green combinations fundamentally different between print and screen.</p>
+
+      <table class="data-table">
+        <thead><tr><th>Color</th><th>Hex</th><th>RGB</th><th>HSL</th><th>OKLCH (approx.)</th></tr></thead>
+        <tbody>
+          <tr><td>Teal</td><td style="font-family:monospace">#008080</td><td>0, 128, 128</td><td>180° 100% 25%</td><td>56% 0.10 194°</td></tr>
+          <tr><td>Turquoise</td><td style="font-family:monospace">#40E0D0</td><td>64, 224, 208</td><td>174° 72% 56%</td><td>84% 0.11 187°</td></tr>
+          <tr><td>Aquamarine</td><td style="font-family:monospace">#7FFFD4</td><td>127, 255, 212</td><td>160° 100% 75%</td><td>93% 0.11 163°</td></tr>
+          <tr><td>Cyan</td><td style="font-family:monospace">#00FFFF</td><td>0, 255, 255</td><td>180° 100% 50%</td><td>91% 0.15 194°</td></tr>
+          <tr><td>Seafoam</td><td style="font-family:monospace">#93E9BE</td><td>147, 233, 190</td><td>148° 65% 74%</td><td>90% 0.09 163°</td></tr>
+          <tr><td>Forest Green</td><td style="font-family:monospace">#228B22</td><td>34, 139, 34</td><td>120° 61% 34%</td><td>56% 0.17 145°</td></tr>
+          <tr><td>Cerulean</td><td style="font-family:monospace">#007BA7</td><td>0, 123, 167</td><td>200° 100% 33%</td><td>52% 0.12 218°</td></tr>
+        </tbody>
+      </table>
+
+      <p>Modern color science has moved toward perceptually uniform color spaces. <strong>OKLCH</strong> (a successor to CIELAB) defines color using Lightness, Chroma, and Hue angle, designed so that equal numerical distances feel perceptually equal. This is crucial for design systems — when building a green-blue palette in OKLCH, you can mathematically guarantee consistent perceived contrast ratios across the spectrum, something impossible to achieve in plain HSL.</p>
+
+      <div class="mix-row">
+        <div class="mix-swatch" style="background:#008080"></div>
+        <div>
+          <div class="mix-name">Teal</div>
+          <div class="mix-formula">oklch(56% 0.10 194°)</div>
+        </div>
+      </div>
+      <div class="mix-row">
+        <div class="mix-swatch" style="background:#40E0D0"></div>
+        <div>
+          <div class="mix-name">Turquoise</div>
+          <div class="mix-formula">oklch(84% 0.11 187°)</div>
+        </div>
+      </div>
+      <div class="mix-row">
+        <div class="mix-swatch" style="background:#7FFFD4"></div>
+        <div>
+          <div class="mix-name">Aquamarine</div>
+          <div class="mix-formula">oklch(93% 0.11 163°)</div>
+        </div>
+      </div>
+      <div class="mix-row">
+        <div class="mix-swatch" style="background:#1A5C3A"></div>
+        <div>
+          <div class="mix-name">Forest Green</div>
+          <div class="mix-formula">oklch(38% 0.10 155°)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 MEDICINE -->
+  <section id="medicine">
+    <div class="section-header bg-ocean">
+      <div class="section-meta">
+        <span class="section-num">10</span>
+        <span class="section-tag">Medicine & Biology</span>
+      </div>
+      <h2>Blood, Vision & Therapeutic Color</h2>
+      <p class="lead">Green and blue appear throughout biology — from the oxygen-carrying proteins in crustaceans to the rods and cones that let us perceive color at all.</p>
+    </div>
+    <div class="section-body">
+      <p>Human blood is red because hemoglobin contains iron, which binds oxygen and reflects red wavelengths. But horseshoe crabs — ancient animals with copper-based blood — bleed a vivid blue. Their hemocyanin contains copper, which turns blue upon oxygenation. This blue blood is uniquely useful medically: Limulus amoebocyte lysate (LAL), derived from it, is the global standard test for bacterial endotoxins in medical devices and vaccines.</p>
+
+      <div class="eco-list">
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#0D3B5E"></div>
+          <span class="eco-name">Horseshoe Crab Blood</span>
+          <span class="eco-desc">Hemocyanin — copper-based. Electric blue. Critical for pharmaceutical safety testing. A single litre costs ~$15,000 USD.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#2E8B57"></div>
+          <span class="eco-name">Bile (Biliverdin)</span>
+          <span class="eco-desc">Biliverdin is a green bile pigment, a breakdown product of hemoglobin. Gives bruises their greenish hue at the oxidation stage.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#40E0D0"></div>
+          <span class="eco-name">M-Cone Photopigment</span>
+          <span class="eco-desc">Opsin protein tuned to ~530 nm (green). Responsible for the exceptional detail resolution of human daylight vision.</span>
+        </div>
+        <div class="eco-item">
+          <div class="eco-dot" style="background:#1A5C3A"></div>
+          <span class="eco-name">Chloroplast</span>
+          <span class="eco-desc">Plant organelle housing chlorophyll. Stacked thylakoid membranes form grana — dense green discs that capture photons with ~95% efficiency.</span>
+        </div>
+      </div>
+
+      <p>In ophthalmology, blue-green wavelengths are central to understanding circadian disruption. Melanopsin — a photopigment in intrinsically photosensitive retinal ganglion cells (ipRGCs) — is maximally sensitive to ~480 nm (blue-teal). These cells do not contribute to image-forming vision but regulate melatonin suppression and circadian rhythms. Excessive evening exposure to screens emitting short-wavelength (blue) light delays sleep onset by suppressing melatonin production.</p>
+
+      <p>Therapeutically, "blue light therapy" (phototherapy) treats neonatal jaundice — the 450–460 nm range breaks down bilirubin in the skin photochemically. Green light therapy is used to treat migraines; the 520 nm wavelength is the only visible light that does not exacerbate photophobia in migraine sufferers.</p>
+    </div>
+  </section>
+
+  <!-- 11 FASHION -->
+  <section id="fashion">
+    <div class="section-header bg-turquoise" style="color:#07253A">
+      <div class="section-meta" style="color:#07253A">
+        <span class="section-num" style="opacity:.7">11</span>
+        <span class="section-tag" style="background:rgba(0,0,0,0.12);color:#07253A">Fashion & Interior Design</span>
+      </div>
+      <h2>Wearing the Sea & the Forest</h2>
+      <p class="lead" style="color:#07253A;opacity:.8">Green and blue in fashion carry opposite energies — blue projects authority and calm; green projects growth and individuality. Together, they are increasingly the palette of ecological modernity.</p>
+    </div>
+    <div class="section-body">
+      <p>Historically, green was the color of new money — worn by the merchant class who could not afford the more stable and expensive blue dyes. "Feeling green with envy" originates partly in this social coding. Blue, particularly navy, became the prestige color of authority and professionalism — the suit, the uniform, the banker's tie.</p>
+
+      <p>In the 21st century, the teal-turquoise family has emerged as a key palette in luxury fashion. Tiffany & Co's robin-egg blue has been one of the most studied brand colors in history. Hermès uses a specific "vert caneton" (duckling green) on certain leather goods. Bottega Veneta's "parakeet green" became a defining color of the 2020–21 fashion seasons.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#81D8D0"><span class="swatch-hex">#81D8D0</span></div>
+          <div class="swatch-info"><div class="swatch-name">Tiffany Blue</div><div class="swatch-desc">Pantone 1837. Named for the year of Tiffany's founding.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#3A9070"><span class="swatch-hex">#3A9070</span></div>
+          <div class="swatch-info"><div class="swatch-name">Hermès Vert Caneton</div><div class="swatch-desc">Classic Hermès leather green. Earthy, grown-up, mineral.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#5BAD6F"><span class="swatch-hex">#5BAD6F</span></div>
+          <div class="swatch-info"><div class="swatch-name">Bottega Parakeet</div><div class="swatch-desc">Daniel Lee era BV. Irreverent, statement, Gen-Z.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#2C6E8A"><span class="swatch-hex">#2C6E8A</span></div>
+          <div class="swatch-info"><div class="swatch-name">Aegean Blue</div><div class="swatch-desc">Pantone 2020 Color of the Year. Mediterranean, grounded.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#17998A"><span class="swatch-hex">#17998A</span></div>
+          <div class="swatch-info"><div class="swatch-name">Balsam</div><div class="swatch-desc">Pantone SS2022 trend. Forest teal for post-pandemic calm.</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#B2D8D8"><span class="swatch-hex">#B2D8D8</span></div>
+          <div class="swatch-info"><div class="swatch-name">Powder Blue</div><div class="swatch-desc">Perennial interior staple. Clean, coastal, Scandi-adjacent.</div></div>
+        </div>
+      </div>
+
+      <p>In interior design, green-blue combinations dominate the "biophilic design" movement — an approach that brings natural elements, colors, and forms into built spaces to improve occupant wellbeing. Sage green walls with cerulean accents, or seafoam upholstery against raw wood, are canonical biophilic palettes. Studies from the Human Spaces global report found that workers in offices using natural colors (greens, blues, browns) reported 15% higher wellbeing scores and 6% higher productivity than those in neutral or white offices.</p>
+    </div>
+  </section>
+
+  <!-- 12 ACCESSIBILITY -->
+  <section id="accessibility">
+    <div class="section-header bg-cyan">
+      <div class="section-meta">
+        <span class="section-num">12</span>
+        <span class="section-tag">Accessibility</span>
+      </div>
+      <h2>Color, Vision & Inclusive Design</h2>
+      <p class="lead">Green and blue are the most commonly confused colors in color vision deficiencies — making accessibility a critical concern for anyone using this palette professionally.</p>
+    </div>
+    <div class="section-body">
+      <p>Approximately 8% of men and 0.5% of women have some form of color vision deficiency (CVD). The most common forms are <strong>deuteranopia</strong> (reduced green sensitivity) and <strong>protanopia</strong> (reduced red sensitivity). Blue-yellow color blindness (<strong>tritanopia</strong>) affects fewer people (~0.003%) but profoundly affects the perception of teal and turquoise, which can appear yellow-grey.</p>
+
+      <p style="font-weight:600;color:var(--teal);margin:1.5rem 0 .8rem">WCAG Contrast Ratios — Green/Blue on Common Backgrounds</p>
+
+      <div class="contrast-pair">
+        <div class="contrast-bg" style="background:#007C7C;display:flex;align-items:center;justify-content:center">
+          <span style="color:#fff;font-size:.8rem;font-family:monospace">#007C7C</span>
+        </div>
+        <div class="contrast-info">
+          <strong>Teal on White — Ratio 4.52:1 <span class="badge badge-pass">AA Pass</span></strong>
+          <small>Normal text ≥18px passes. Smaller text: use darker shade.</small>
+        </div>
+      </div>
+
+      <div class="contrast-pair">
+        <div class="contrast-bg" style="background:#40E0D0;display:flex;align-items:center;justify-content:center">
+          <span style="color:#07253A;font-size:.8rem;font-family:monospace">#40E0D0</span>
+        </div>
+        <div class="contrast-info">
+          <strong>Turquoise on White — Ratio 1.86:1 <span class="badge badge-fail">Fail</span></strong>
+          <small>Too light for text use. Use as background only with dark text (#07253A) instead.</small>
+        </div>
+      </div>
+
+      <div class="contrast-pair">
+        <div class="contrast-bg" style="background:#07253A;display:flex;align-items:center;justify-content:center">
+          <span style="color:#7FFFD4;font-size:.8rem;font-family:monospace">#07253A</span>
+        </div>
+        <div class="contrast-info">
+          <strong>Deep Ocean on Aquamarine — Ratio 8.2:1 <span class="badge badge-pass">AAA Pass</span></strong>
+          <small>Excellent contrast. Suitable for all text sizes. Recommended combination.</small>
+        </div>
+      </div>
+
+      <div class="contrast-pair">
+        <div class="contrast-bg" style="background:#1A5C3A;display:flex;align-items:center;justify-content:center">
+          <span style="color:#fff;font-size:.8rem;font-family:monospace">#1A5C3A</span>
+        </div>
+        <div class="contrast-info">
+          <strong>Forest Green on White — Ratio 6.9:1 <span class="badge badge-pass">AAA Pass</span></strong>
+          <small>Exceptional contrast. Safe for all use cases including small text.</small>
+        </div>
+      </div>
+
+      <p>Beyond contrast ratios, accessible green-blue design should never rely on color alone to convey meaning. Pattern, shape, icon, and text labels must supplement color coding. For maps and data visualizations, the <strong>ColorBrewer</strong> sequential palette "BuGn" (blue-green) has been specifically designed to remain distinguishable under all major types of color vision deficiency.</p>
+
+      <div class="pull-quote"><p>"The goal of accessible color design isn't to strip color away — it's to make the same information legible through multiple simultaneous channels."</p></div>
+
+      <p>Tools like Stark, Adobe Color's accessibility checker, and the APCA (Accessible Perceptual Contrast Algorithm — the proposed WCAG 3.0 standard) allow designers to verify their blue-green palettes before shipping. APCA is particularly relevant because it accounts for the fact that light-on-dark and dark-on-light contrasts behave asymmetrically in human perception — something the older WCAG 2.x algorithm does not capture.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>The Green–Blue Handbook</h3>
+    <p>A survey of one of nature's most expansive color families — from 450 nm photons to cultural myth, from the mantis shrimp's hyperspectral eye to WCAG contrast ratios. Color is never just color: it is physics, biology, history, and meaning all at once.</p>
+    <p style="margin-top:1rem">This handbook covers 12 perspectives: Physics · Pigments · Combinations · Tints & Shades · Psychology · Culture · Ecology · Art History · Digital Color · Medicine · Fashion & Interior · Accessibility.</p>
+    <p style="margin-top:1.2rem;font-size:.7rem;color:#2D5A6B">Color values are approximate representations. Screen rendering varies by device calibration.</p>
+  </footer>
+
+</main>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const progress = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+  });
+
+  // Nav active state
+  const sections = document.querySelectorAll('section, .hero');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`nav a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
